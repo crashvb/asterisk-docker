@@ -1,4 +1,4 @@
-FROM crashvb/supervisord:202303031721@sha256:6ff97eeb4fbabda4238c8182076fdbd8302f4df15174216c8f9483f70f163b68 as builder
+FROM crashvb/supervisord:202303031721@sha256:6ff97eeb4fbabda4238c8182076fdbd8302f4df15174216c8f9483f70f163b68 AS builder
 
 # Install packages, download files ...
 COPY asterisk-build /usr/bin/
