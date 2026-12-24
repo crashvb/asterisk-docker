@@ -23,7 +23,7 @@ LABEL \
 
 # Install packages, download files ...
 COPY --from=builder /build /
-RUN docker-apt libedit2 libjansson4 libresample1 libsqlite3-0 libssl3 libxml2 uuid-runtime
+RUN docker-apt libedit2 libjansson4 libresample1 libsqlite3-0 libssl3 libxml2-16 uuid-runtime
 
 # Configure: asterisk
 # https://salsa.debian.org/pkg-voip-team/asterisk/-/blob/debian/latest/debian/asterisk.postinst
