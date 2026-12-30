@@ -2,35 +2,37 @@
 
 set -e -o pipefail
 
+: "${EP_RUN:?}" "${ASTERISK_CONFIG:?}" "${ASTERISK_DATA:?}" "${ASTERISK_GNAME:?}" "${ASTERISK_SOUNDS:?}" "${ASTERISK_UNAME:?}"
+
 # Configure: asterisk
 if [[ ! -e "${EP_RUN}" ]] ; then
-	log "Configuring $(basename "${0}") for first run ..."
+	logger_info "Configuring $(basename "${0}") for first run ..."
 
 	# Volume initialization
 	if [[ ! -f "${ASTERISK_CONFIG}/asterisk.conf" ]] ; then
-		log "Initializing data volume ..."
+		logger_info "Initializing data volume ..."
 		cp --no-clobber --recursive --verbose /usr/local/share/asterisk.template/config/* "${ASTERISK_CONFIG}/"
 		cp --no-clobber --preserve --recursive --verbose /usr/local/share/asterisk.template/data/* "${ASTERISK_DATA}/"
 		cp --no-clobber --preserve --recursive --verbose /usr/local/share/asterisk.template/sounds/* "${ASTERISK_SOUNDS}/"
 
-		log "Deploying configuration files ..."
+		logger_info "Deploying configuration files ..."
 		for conf in ${!ASTERISK_CONF_@}; do
 			[[ "X${!conf}" == "X" ]] && continue
 			name="${conf,,}.conf"
 			name="${name#"asterisk_conf_"}"
 			[[ "X${name}" == "X" ]] && continue
 
-			log "	${name}"
+			logger_info "	${name}"
 			path="${ASTERISK_CONFIG}/${name}"
 			backup="${path}.bak"
 			[[ ! -e "${backup}" ]] && cp -p "${path}" "${backup}"
 			echo "${!conf}" | DOLLAR='$' envsubst > "${ASTERISK_CONFIG}/${name}"
 		done
 
-		log "Applying ownership and permissions ..."
+		logger_info "Applying ownership and permissions ..."
 		find "${ASTERISK_CONFIG}" "${ASTERISK_DATA}" "${ASTERISK_SOUNDS}" \( \! -user "${ASTERISK_UNAME}" -o \! -group "${ASTERISK_GNAME}" \) -exec chown "${ASTERISK_UNAME}:${ASTERISK_GNAME}" {} \;
 	else
-		log "Skipping data volume initialization ..."
+		logger_info "Skipping data volume initialization ..."
 	fi
 fi
 

@@ -1,4 +1,4 @@
-FROM crashvb/supervisord:202612232218@sha256:d8f812a2b7e3ff7aa1d7f61448f70da3e92eb20564fc0bcc5169805397f26600 AS builder
+FROM crashvb/supervisord:202612301803@sha256:1713e7637c14061539f57d9595b482cbd880a7f243c01bae2a1b7e43e4e013b0 AS builder
 
 # Install packages, download files ...
 COPY asterisk-build /usr/bin/
@@ -6,13 +6,13 @@ RUN docker-apt build-essential git libedit-dev libjansson-dev libncurses-dev lib
 	/usr/bin/asterisk-build && \
 	rm --recursive /build/var/run
 
-FROM crashvb/supervisord:202612232218@sha256:d8f812a2b7e3ff7aa1d7f61448f70da3e92eb20564fc0bcc5169805397f26600
+FROM crashvb/supervisord:202612301803@sha256:1713e7637c14061539f57d9595b482cbd880a7f243c01bae2a1b7e43e4e013b0
 ARG org_opencontainers_image_created=undefined
 ARG org_opencontainers_image_revision=undefined
 LABEL \
 	org.opencontainers.image.authors="Richard Davis <crashvb@gmail.com>" \
-	org.opencontainers.image.base.digest="sha256:d8f812a2b7e3ff7aa1d7f61448f70da3e92eb20564fc0bcc5169805397f26600" \
-	org.opencontainers.image.base.name="crashvb/supervisord:202612232218" \
+	org.opencontainers.image.base.digest="sha256:1713e7637c14061539f57d9595b482cbd880a7f243c01bae2a1b7e43e4e013b0" \
+	org.opencontainers.image.base.name="crashvb/supervisord:202612301803" \
 	org.opencontainers.image.created="${org_opencontainers_image_created}" \
 	org.opencontainers.image.description="Image containing asterisk." \
 	org.opencontainers.image.licenses="Apache-2.0" \
